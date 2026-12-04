@@ -467,7 +467,7 @@ footer{padding-bottom:110px!important}
 .dock a .ic{width:24px;height:24px;color:inherit}
 .pin .ic{width:22px;height:22px;color:#6B36A8}
 .sic{width:34px;height:34px;margin-bottom:12px;padding:6px;border-radius:12px;background:var(--niebla);box-sizing:content-box}
-.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:28px}
 .ci{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid #2E2B36;border-radius:20px;background:#18161E;color:#E4E2EA;text-decoration:none;min-width:0;transition:border-color .2s,transform .2s}
 a.ci:hover,a.ci:focus-visible{border-color:#B89AF2;transform:translateY(-2px);outline:none}
 .ci .ic{width:40px;height:40px;padding:8px;border-radius:14px;background:#2A2830;color:#B89AF2;box-sizing:border-box}
@@ -475,6 +475,96 @@ a.ci:hover,a.ci:focus-visible{border-color:#B89AF2;transform:translateY(-2px);ou
 .ci b{display:block;color:#fff;font-size:15px}
 @media(max-width:960px){.cgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cgrid{grid-template-columns:1fr}}
+
+/* ===== v3: barra superior, riel lateral, cajón, recorrido, márgenes ===== */
+#snd{position:fixed;top:14px;right:16px;left:auto;bottom:auto;z-index:30;min-height:46px;padding:0 16px 0 12px;gap:8px;background:var(--tinta);color:#fff;border:1px solid #3A3644;box-shadow:0 12px 26px -10px rgba(18,17,22,.6)}
+#snd .spk{width:22px;height:22px;color:#B89AF2}
+#snd .x{display:block}#snd .w1,#snd .w2{display:none}
+#snd[aria-pressed=true] .x{display:none}#snd[aria-pressed=true] .w1,#snd[aria-pressed=true] .w2{display:block}
+#snd:not(.done)::after{content:"";position:absolute;inset:-5px;border-radius:99px;border:2px solid #B89AF2;animation:ping 1.8s ease-out infinite;pointer-events:none}
+@keyframes ping{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
+#snd .tx{display:inline!important}
+.menub{position:fixed;top:14px;left:16px;z-index:30;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:600 14.5px 'Bricolage Grotesque',sans-serif;cursor:pointer;box-shadow:0 12px 26px -12px rgba(18,17,22,.35)}
+.menub .ic{color:var(--vt)}
+.menub:hover,.menub:focus-visible{border-color:var(--vt);outline:none}
+.uni{padding-top:78px!important}
+.rail{display:none}
+nav.rail{background:none!important;border:0!important;backdrop-filter:none!important;color:inherit}
+@media(min-width:1200px){
+ body{padding-left:104px}
+ .menub{display:none}
+ .rail{display:flex;flex-direction:column;gap:8px;position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:25;max-height:calc(100vh - 40px);overflow-y:auto;padding:4px;scrollbar-width:none}
+ .rail a{width:76px;min-height:64px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:grid;justify-items:center;align-content:center;gap:4px;padding:8px 4px;color:var(--soft);text-decoration:none;font-size:11px;line-height:1.15;text-align:center;box-shadow:0 10px 22px -14px rgba(18,17,22,.35);transition:transform .2s,color .2s,border-color .2s}
+ .rail a .ic{width:24px;height:24px;color:var(--vt)}
+ .rail a:hover,.rail a:focus-visible{transform:translateX(3px);color:var(--ink);border-color:var(--vt);outline:none}
+ .rail a.on{background:var(--vio);color:#fff;border-color:var(--vio)}
+ .rail a.on .ic{color:#fff}
+ .rail a.ext{background:var(--tinta);color:#E4E2EA;border-color:var(--tinta)}
+ .rail a.ext .ic{color:#B89AF2}
+ .uni{padding-top:80px!important}
+ #snd{top:16px;right:20px}
+}
+@media(min-width:1200px) and (max-height:760px){.rail a span{display:none}.rail a{min-height:46px}}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(18,17,22,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.dpanel{position:absolute;left:0;top:0;bottom:0;width:min(320px,86vw);background:var(--card);padding:18px 16px 24px;overflow-y:auto;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:4px;box-shadow:20px 0 40px -20px rgba(0,0,0,.4)}
+.drawer.open .dpanel{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.dhead b{font-size:18px}
+.dclose{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.dpanel a{display:flex;gap:14px;align-items:center;min-height:50px;padding:6px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:500}
+.dpanel a .ic{width:24px;height:24px;color:var(--vt)}
+.dpanel a:hover,.dpanel a:focus-visible,.dpanel a.on{background:var(--niebla);outline:none}
+.dpanel a:last-child{margin-top:auto;background:var(--tinta);color:#fff}.dpanel a:last-child .ic{color:#B89AF2}
+@media(max-width:640px){#snd{top:12px;right:12px;min-height:44px;padding:0 12px 0 10px}#snd .tx{font-size:13px}.menub{top:12px;left:12px;min-height:44px}.uni{padding:72px 18px 30px!important}}
+@media(max-width:380px){#snd .tx{display:none!important}}
+/* márgenes de seguridad */
+.b-map{padding:22px}.b-list{padding:22px 22px 14px}.ch{margin:0 2px 14px}
+.it{padding:12px 10px}
+.think{padding:22px 24px}
+.pl{padding:26px 30px}
+.b-res{padding:28px 30px}
+.dtag{bottom:24px;right:26px}
+.vdet{padding:22px 24px}
+.stub span{left:12px;bottom:12px}
+/* recorrido */
+.mtip{left:12px;top:12px;right:12px;max-width:calc(100% - 24px);display:grid;gap:1px;background:rgba(255,255,255,.94);border-radius:14px;padding:8px 12px;font:12.5px/1.3 'Bricolage Grotesque',sans-serif;box-shadow:0 8px 18px -10px rgba(18,17,22,.4);width:max-content}
+.mtip b{font-size:13.5px;color:#121116}.mtip span{color:#4A4656}
+.mctl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.94);border-radius:99px;padding:4px;box-shadow:0 8px 18px -10px rgba(18,17,22,.4)}
+.mctl button{min-width:36px;height:36px;border-radius:99px;border:0;background:#ECEAF4;color:#121116;font:700 16px 'Bricolage Grotesque',sans-serif;cursor:pointer}
+.mctl button:hover,.mctl button:focus-visible{background:#B89AF2;color:#fff;outline:none}
+.mctl .play{padding:0 12px;font-size:13px;background:#6B36A8;color:#fff}
+.mctl .m{font-size:11.5px;color:#4A4656;min-width:34px;text-align:center}
+.map{width:100%}
+.mbtn{bottom:12px;right:12px;padding:8px 14px;font-size:13.5px}
+@media(max-width:420px){.mbtn span,.mbtn{font-size:0;padding:10px;gap:0}.mbtn svg{width:18px;height:18px}}
+/* gantt v2 */
+.grow.lanes{min-height:58px}.grow.lanes .gtrack{height:58px}
+.gbar.l0{top:6px;height:22px}.gbar.l1{top:31px;height:22px}
+.gbar.m1{background:#9B7AD6}.gbar.m2{background:#8A5BC9}.gbar.m3{background:#6B36A8}
+.gbar.gedu{background:#3D3BE8}
+.garrow{position:absolute;top:12px;transform:translateX(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--card);color:var(--vt);display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(18,17,22,.2);pointer-events:none}
+.gdot{position:absolute;top:9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:2px solid var(--card);background:#2EC4B6;color:#fff;font:700 12.5px 'Bricolage Grotesque',sans-serif;cursor:pointer;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .35s,box-shadow .25s;box-shadow:0 4px 10px -4px rgba(18,17,22,.4)}
+.gantt.go .gdot{transform:scale(1)}
+.gdot:hover,.gdot:focus-visible{box-shadow:0 0 0 3px light-dark(#C5D7FF,#3D3BE8);outline:none}
+.gdot.sel{box-shadow:0 0 0 3px var(--vio)}.gdot.dim{opacity:.18}
+.grw{margin-top:14px;background:var(--niebla);border-radius:14px;padding:12px 14px}
+.grw p{font-size:14px;color:var(--soft);margin:0 0 8px}
+.gst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.gst span{padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.gst span.on{background:var(--vio);color:#fff;border-color:var(--vio)}
+.gst em{font-style:normal;opacity:.7;font-size:12px}
+.gst i{font-style:normal;color:var(--vt);font-weight:700}
+@media (prefers-reduced-motion:reduce){#snd::after{display:none}.gdot{transform:none}.dpanel,.drawer{transition:none}}
+
+.mfoot{display:grid;gap:10px;margin-top:12px}
+.mfoot .mtip{position:static;width:auto;max-width:none;background:var(--niebla);box-shadow:none;padding:10px 14px;min-height:56px}
+.mfoot .mtip b{color:var(--ink)}.mfoot .mtip span{color:var(--soft)}
+.mfoot .mctl{position:static;justify-self:start;background:var(--niebla);box-shadow:none}
+.mfoot .mbtn{position:static;justify-self:stretch;justify-content:center}
+.mfoot{grid-template-columns:auto 1fr}.mfoot .mtip{grid-column:1/-1}
+@media(max-width:520px){.mfoot{grid-template-columns:1fr}.mfoot .mctl{justify-self:stretch;justify-content:space-between}}
+@media(max-width:420px){.mfoot .mbtn{font-size:13.5px!important;padding:8px 14px!important;gap:8px!important}}
 footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-size:13px;border-top:1px solid #26232D}
 
 @media(max-width:960px){.hero .wrap,.case-head,.split,.lala,.nps,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.step::after{display:none}.ideas{grid-template-columns:1fr 1fr}.ideas div:nth-child(3){padding-left:0;border-left:0}.tools{grid-template-columns:1fr 1fr}.edu{grid-template-columns:1fr 1fr}}
@@ -546,9 +636,11 @@ footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-siz
     <button class="pin p3" type="button" data-t="Novartis · 2024 – 2025"><svg class="ic"><use href="#i-pill"/></svg></button>
     <button class="pin p4" type="button" data-t="Coderhouse · 2021 – hoy"><svg class="ic"><use href="#i-cap"/></svg></button>
     <button class="loc" type="button" data-t="Oh Lalá · 2026 – hoy"><svg viewBox="0 0 24 32"><path d="M12 1C6 1 1.5 5.5 1.5 11.5 1.5 19 12 31 12 31s10.5-12 10.5-19.5C22.5 5.5 18 1 12 1z" fill="#6B36A8"/><circle cx="12" cy="11.5" r="4.5" fill="#fff"/></svg></button>
-    <div class="mtip m" id="mtip">Tocá un punto</div>
-    <a class="mbtn" href="#cv">Ver mi CV <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    
    </div>
+    <div class="mfoot"><div class="mtip" id="mtip"><b>Tu recorrido empieza acá</b><span>Tocá ▶ para recorrerlo</span></div>
+    <div class="mctl"><button type="button" id="mprev" aria-label="Anterior">‹</button><span id="mcount" class="m">0 / 8</span><button type="button" id="mnext" aria-label="Siguiente">›</button><button type="button" id="mplay" class="play">▶ Recorrer</button></div>
+    <a class="mbtn" href="#cv">Ver mi CV <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></a></div>
   </div>
 
   <div class="card b-list">
@@ -557,6 +649,7 @@ footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-siz
    <a class="it" href="#lalaverse"><span class="th t2"><svg class="ic"><use href="#i-orbit"/></svg></span><span class="tx"><b>Lalaverse</b><span>Mi ecosistema con IA</span></span><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <a class="it" href="#demos"><span class="th t3"><svg class="ic"><use href="#i-cursor"/></svg></span><span class="tx"><b>Automatizaciones y demos</b><span>n8n, Zapier, NPS, stock</span></span><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <a class="it" href="#roi"><span class="th t4"><svg class="ic"><use href="#i-calc"/></svg></span><span class="tx"><b>Calculadora de ROI</b><span>Cuánto te ahorra automatizar</span></span><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="it" href="https://somosohlalaok-eng.github.io/Pagina-OhLala/" target="_blank" rel="noopener"><span class="th t2"><svg class="ic"><use href="#i-orbit"/></svg></span><span class="tx"><b>Oh Lalá</b><span>Mi agencia · ver la web</span></span><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div>
 
  </div>
@@ -568,7 +661,7 @@ footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-siz
  <a href="#cv"><svg class="ic"><use href="#i-doc"/></svg><span>CV</span></a>
  <a href="#contacto"><svg class="ic"><use href="#i-user"/></svg><span>Contacto</span></a>
 </div>
-<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar sonido"><span class="eq"><i></i><i></i><i></i></span><span class="tx">Sonido</span></button>
+<button type="button" class="menub" id="menub" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menú</span></button><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar sonido"><svg class="ic spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="eq"><i></i><i></i><i></i></span><span class="tx">Activá el sonido</span></button><nav class="rail" aria-label="Acceso rápido"><a href="#top" data-s="top"><svg class="ic"><use href="#i-home"/></svg><span>Inicio</span></a><a href="#pienso" data-s="pienso"><svg class="ic"><use href="#i-bulb"/></svg><span>Lo que pienso</span></a><a href="#metodo" data-s="metodo"><svg class="ic"><use href="#i-gear"/></svg><span>Cómo trabajo</span></a><a href="#casos" data-s="casos"><svg class="ic"><use href="#i-case"/></svg><span>Casos</span></a><a href="#lalaverse" data-s="lalaverse"><svg class="ic"><use href="#i-orbit"/></svg><span>Lalaverse</span></a><a href="#demos" data-s="demos"><svg class="ic"><use href="#i-cursor"/></svg><span>Demos</span></a><a href="#roi" data-s="roi"><svg class="ic"><use href="#i-calc"/></svg><span>Calculadora</span></a><a href="#cv" data-s="cv"><svg class="ic"><use href="#i-doc"/></svg><span>CV</span></a><a href="#contacto" data-s="contacto"><svg class="ic"><use href="#i-mail"/></svg><span>Contacto</span></a><a href="https://somosohlalaok-eng.github.io/Pagina-OhLala/" target="_blank" rel="noopener" class="ext"><svg class="ic"><use href="#i-globe"/></svg><span>Oh Lalá</span></a></nav><div class="drawer" id="drawer" aria-hidden="true"><div class="dpanel" role="dialog" aria-label="Menú"><div class="dhead"><b>Mi universo</b><button type="button" class="dclose" id="dclose" aria-label="Cerrar menú">✕</button></div><a href="#top" data-s="top"><svg class="ic"><use href="#i-home"/></svg><span>Inicio</span></a><a href="#pienso" data-s="pienso"><svg class="ic"><use href="#i-bulb"/></svg><span>Lo que pienso</span></a><a href="#metodo" data-s="metodo"><svg class="ic"><use href="#i-gear"/></svg><span>Cómo trabajo</span></a><a href="#casos" data-s="casos"><svg class="ic"><use href="#i-case"/></svg><span>Casos</span></a><a href="#lalaverse" data-s="lalaverse"><svg class="ic"><use href="#i-orbit"/></svg><span>Lalaverse</span></a><a href="#demos" data-s="demos"><svg class="ic"><use href="#i-cursor"/></svg><span>Demos</span></a><a href="#roi" data-s="roi"><svg class="ic"><use href="#i-calc"/></svg><span>Calculadora</span></a><a href="#cv" data-s="cv"><svg class="ic"><use href="#i-doc"/></svg><span>CV</span></a><a href="#contacto" data-s="contacto"><svg class="ic"><use href="#i-mail"/></svg><span>Contacto</span></a><a href="https://somosohlalaok-eng.github.io/Pagina-OhLala/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-globe"/></svg><span>Oh Lalá · web de la agencia ↗</span></a></div></div>
 
 <section class="band" id="pienso">
  <div class="wrap">
@@ -642,6 +735,7 @@ footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-siz
    <div class="ringkey m"><span><i class="k1"></i>Cómo trabajamos</span><span><i class="k2"></i>Con qué se conecta</span><span><i class="k3"></i>Qué reciben los clientes</span></div>
    <div class="vdet" id="vdet" aria-live="polite"></div>
    <p class="vnote">Tocá cada punto del universo. Lalá siempre dice que es IA, y una persona revisa lo que sale.</p>
+   <a class="btn" href="https://somosohlalaok-eng.github.io/Pagina-OhLala/" target="_blank" rel="noopener" style="margin-top:18px">Conocé Oh Lalá →</a>
   </div>
   <div class="verse" id="verse"><svg class="vlines" id="vlines" aria-hidden="true"></svg><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><button type="button" class="vcore" data-k="core" aria-label="Lalá"><b>Lalá</b><span>IA de Oh Lalá</span></button></div>
  </div>
@@ -742,7 +836,7 @@ footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-siz
   <h2>Mi recorrido, de un <span class="s">vistazo</span></h2>
   <p class="lead">Tocá cada barra para ver qué hice. Filtrá por área para ver cómo se conecta todo.</p>
   <div class="filt" id="filt" role="group" aria-label="Filtrar por área"></div>
-  <p class="ghint m">Deslizá la línea de tiempo →</p><div class="gantt-sc"><div class="gantt" id="gantt"></div></div>
+  <p class="ghint m">Deslizá la línea de tiempo →</p><p class="lvnote" style="margin:0 0 10px">Los puntos de la última fila son cursos y capacitaciones: el número indica cuántos hice ese año.</p><div class="gantt-sc"><div class="gantt" id="gantt"></div></div>
   <div class="detail" id="detail" aria-live="polite"></div>
   <div class="levels" id="levels"></div>
   <p class="lvnote">Niveles según mi propia evaluación: básico, intermedio, avanzado o bilingüe.</p>
@@ -778,6 +872,7 @@ footer{background:var(--tinta);color:#6B6873;padding:20px max(5vw,18px);font-siz
    <a class="ci" href="mailto:orufleitas@gmail.com"><svg class="ic"><use href="#i-mail"/></svg><span><b>Mail</b>orufleitas@gmail.com</span></a>
    <a class="ci" href="https://www.linkedin.com/in/oriana-fleitas/"><svg class="ic"><use href="#i-chat"/></svg><span><b>LinkedIn</b>linkedin.com/in/oriana-fleitas</span></a>
    <div class="ci"><svg class="ic"><use href="#i-pin"/></svg><span><b>Ubicación</b>Buenos Aires · remoto</span></div>
+   <a class="ci" href="https://somosohlalaok-eng.github.io/Pagina-OhLala/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-orbit"/></svg><span><b>Oh Lalá</b>Mi agencia: procesos e IA para pymes</span></a>
    <a class="ci" href="https://orufleitas-creator.github.io/portfolio/"><svg class="ic"><use href="#i-globe"/></svg><span><b>Portfolio</b>orufleitas-creator.github.io/portfolio</span></a>
   </div>
   <div style="margin-top:26px"><a class="btn" href="https://www.linkedin.com/in/oriana-fleitas/">Escribime por LINKEDIN →</a></div>
@@ -851,26 +946,40 @@ if('IntersectionObserver' in window&&!reduce){
 
 /* ===== CV interactivo ===== */
 const NOW=2026.95,Y0=2019,Y1=2027;
+const OHLURL='https://somosohlalaok-eng.github.io/Pagina-OhLala/';
+const ROWS=[['cons','Consultora española','Consultora independiente'],['ohl','Oh Lalá','Fundadora y directora'],['cod','Coderhouse','Profesora'],['cruz','Cruz Roja Argentina','Voluntariado'],['nov','Novartis','Sales Operations'],['cen','Cencosud','Supply Chain'],['mae','Grupo Maersk','Crecí por áreas'],['est','Estudios','Títulos y posgrado'],['cur','Cursos y capacitaciones','Formación continua']];
+const MAE='Grupo Maersk · 4 años y 6 meses. Entré con una beca y fui creciendo por áreas dentro del mismo grupo.';
 const J=[
- {id:'holdmin',t:'Consultora independiente',o:'Consultora española',w:'nov 2026 – hoy · remoto',a:2026.84,b:NOW,now:1,ar:['auto','proc','mkt','cx'],li:['Pauta y campañas digitales.','Seguimiento de clientes.','Gestión de proyectos con inteligencia artificial.','Diseño y armado de soluciones de IA para el trabajo de la consultora.']},
- {id:'ohlala',t:'Fundadora y directora',o:'Oh Lalá',w:'2026 – hoy · Buenos Aires · remoto',a:2026.0,b:NOW,now:1,ar:['auto','mkt','cx','data','proc'],li:['Partner de mejora para pymes: ordenamos cómo trabaja la empresa, la llevamos a lo digital y le sumamos IA.','Diseño de servicios: radiografía de procesos, espacios de trabajo con IA y acompañamiento mensual.','Gestión de proyectos con mejora continua (Kaizen), tablero en Notion y seguimiento de entregables.','Lalaverse: el ecosistema de Oh Lalá, con Lalá como acompañante y empleada de IA conectada a Notion, Slack y Google Drive.','BASIS (desde oct 2025): marketing desde cero, HubSpot CRM y su IA, pauta, dashboards y KPIs de consultas y conversiones.']},
- {id:'coder',t:'Profesora de Marketing y CX',o:'Coderhouse',w:'2021 – hoy · remoto',a:2021,b:NOW,now:1,cls:'doc',ar:['doc','mkt','cx'],li:['Comisiones de hasta 100 estudiantes.','Clases, workshops y casos prácticos de Marketing y Customer Experience.','Mentoría de proyectos de estudiantes, de la idea a la entrega.']},
- {id:'cruz',t:'Coordinadora voluntaria de Comunicaciones',o:'Cruz Roja Argentina',w:'2025 – hoy · voluntariado',a:2025,b:NOW,now:1,cls:'vol',ar:['proc','mkt'],li:['Coordinación de equipos y proyectos con métricas de alcance e impacto.','Programas para emprendedores: capacitación en marketing, ventas y gestión.','Optimización de procesos con herramientas digitales y flujos colaborativos.']},
- {id:'novartis',t:'Customer Support, Sales Ops',o:'Novartis',w:'oct 2024 – sep 2025 · Buenos Aires',a:2024.75,b:2025.7,ar:['ops','proc'],li:['Facturación, liquidaciones y notas de crédito y débito con trazabilidad.','Mejoras en circuitos administrativos de facturación y liquidación.','Coordinación con comercial y finanzas; control de documentación y compliance.']},
- {id:'cenco',t:'Jr Analyst, Supply Chain',o:'Cencosud',w:'jun 2023 – sep 2024 · Buenos Aires · híbrido',a:2023.42,b:2024.7,ar:['ops','data','auto'],li:['Automatización de compras con planillas avanzadas de Excel: análisis de necesidades y reposición.','Monitoreo de stock en SAP y detección de desvíos.','Reportes y KPIs de rotación, cobertura, demanda y disponibilidad.']},
- {id:'alianca',t:'Marketing Analyst',o:'Aliança · Grupo Maersk',w:'abr 2022 – jun 2023 · São Paulo · remoto',a:2022.25,b:2023.42,ar:['mkt'],li:['Social media, pauta y campañas para Argentina, Brasil, Paraguay y Uruguay.','Coordinación con agencias, equipos internos y stakeholders regionales.','Activaciones y eventos.']},
- {id:'hscx',t:'Customer Experience Assistant',o:'Hamburg Süd · Grupo Maersk',w:'2021 – 2022 · Argentina, Paraguay y Uruguay',a:2021,b:2022.25,ar:['cx','data','proc'],li:['Seguimiento de clientes y análisis de NPS.','Participación en iniciativas que mejoraron el NPS en 25 puntos.','Proyectos de mejora continua; documentación de importación y exportación.']},
- {id:'trainee',t:'Trainee, Jóvenes Profesionales',o:'Hamburg Süd · Grupo Maersk',w:'2019 – 2020 · Buenos Aires · beca',a:2019,b:2021,ar:['mkt','cx','ops'],li:['Beca con rotación por Marketing, Ventas, Pricing, Transporte y Customer Service.','Visión integral del negocio y de la experiencia del cliente.']}
+ {r:'cons',t:'Consultora independiente',o:'Consultora española',w:'nov 2026 – hoy · remoto',a:2026.84,b:NOW,now:1,ar:['auto','proc','mkt','cx'],li:['Pauta y campañas digitales.','Seguimiento de clientes.','Gestión de proyectos con inteligencia artificial.','Diseño y armado de soluciones de IA para el trabajo de la consultora.']},
+ {r:'ohl',t:'Fundadora y directora',o:'Oh Lalá',w:'2026 – hoy · Buenos Aires · remoto',a:2026.0,b:NOW,now:1,ar:['auto','mkt','cx','data','proc'],li:['Partner de mejora para pymes: ordenamos cómo trabaja la empresa, la llevamos a lo digital y le sumamos IA.','Diseño de servicios: radiografía de procesos, espacios de trabajo con IA y acompañamiento mensual.','Gestión de proyectos con mejora continua (Kaizen), tablero en Notion y seguimiento de entregables.','Lalaverse: el ecosistema de Oh Lalá, con Lalá como acompañante y empleada de IA conectada a Notion, Slack y Google Drive.','BASIS (desde oct 2025): marketing desde cero, HubSpot CRM y su IA, pauta, dashboards y KPIs de consultas y conversiones.'],link:['Conocé la web de Oh Lalá ↗','__OHL__']},
+ {r:'cod',t:'Profesora de Marketing y CX',o:'Coderhouse',w:'2021 – hoy · remoto',a:2021,b:NOW,now:1,cls:'doc',ar:['doc','mkt','cx'],li:['Comisiones de hasta 100 estudiantes.','Clases, workshops y casos prácticos de Marketing y Customer Experience.','Mentoría de proyectos de estudiantes, de la idea a la entrega.']},
+ {r:'cruz',t:'Coordinadora voluntaria de Comunicaciones',o:'Cruz Roja Argentina',w:'2025 – hoy · voluntariado',a:2025,b:NOW,now:1,cls:'vol',ar:['proc','mkt'],li:['Coordinación de equipos y proyectos con métricas de alcance e impacto.','Programas para emprendedores: capacitación en marketing, ventas y gestión.','Optimización de procesos con herramientas digitales y flujos colaborativos.']},
+ {r:'nov',t:'Customer Support, Sales Ops',o:'Novartis',w:'oct 2024 – sep 2025 · Buenos Aires',a:2024.75,b:2025.7,ar:['ops','proc'],li:['Facturación, liquidaciones y notas de crédito y débito con trazabilidad.','Mejoras en circuitos administrativos de facturación y liquidación.','Coordinación con comercial y finanzas; control de documentación y compliance.']},
+ {r:'cen',t:'Jr Analyst, Supply Chain',o:'Cencosud',w:'jun 2023 – sep 2024 · Buenos Aires · híbrido',a:2023.42,b:2024.7,ar:['ops','data','auto'],li:['Automatización de compras con planillas avanzadas de Excel: análisis de necesidades y reposición.','Monitoreo de stock en SAP y detección de desvíos.','Reportes y KPIs de rotación, cobertura, demanda y disponibilidad.']},
+ {r:'mae',st:0,s:'Trainee',t:'Trainee, Jóvenes Profesionales',o:'Hamburg Süd · Grupo Maersk',w:'2019 – 2020 · Buenos Aires · beca',a:2019,b:2021,cls:'m1',ar:['mkt','cx','ops'],li:['Beca con rotación por Marketing, Ventas, Pricing, Transporte y Customer Service.','Visión integral del negocio y de la experiencia del cliente.']},
+ {r:'mae',st:1,s:'CX',t:'Customer Experience Assistant',o:'Hamburg Süd · Grupo Maersk',w:'2021 – 2022 · Argentina, Paraguay y Uruguay',a:2021,b:2022.25,cls:'m2',ar:['cx','data','proc'],li:['Seguimiento de clientes y análisis de NPS.','Participación en iniciativas que mejoraron el NPS en 25 puntos.','Proyectos de mejora continua; documentación de importación y exportación.']},
+ {r:'mae',st:2,s:'Marketing',t:'Marketing Analyst',o:'Aliança · Grupo Maersk',w:'abr 2022 – jun 2023 · São Paulo · remoto',a:2022.25,b:2023.42,cls:'m3',ar:['mkt'],li:['Social media, pauta y campañas para Argentina, Brasil, Paraguay y Uruguay.','Coordinación con agencias, equipos internos y stakeholders regionales.','Activaciones y eventos.']},
+ {r:'est',ln:0,t:'Técnica superior en Marketing y Comunicación',o:'Sistema Dual',w:'2019 – 2020 · finalizada',a:2019,b:2021,cls:'gedu',ar:['form','mkt'],li:['Título: Técnica superior en Marketing y Comunicación.']},
+ {r:'est',ln:0,t:'Posgrado Customer & People Experience powered by Data Science',o:'Universidad Austral',w:'2021 · Facultad de Ingeniería',a:2021,b:2021.95,cls:'gedu',ar:['form','cx','data'],li:['Programa de posgrado de la Facultad de Ingeniería.','Experiencia de clientes y personas con ciencia de datos.']},
+ {r:'est',ln:0,t:'Lic. en Administración de Empresas',o:'UADE',w:'2024 – 2028 · en curso',a:2024,b:NOW,now:1,cls:'gedu',ar:['form','proc'],li:['Licenciatura en curso (2024 – 2028).']},
+ {r:'est',ln:1,t:'Tecnicatura en Comunicación, Política y Gestión',o:'UNDAV',w:'2026 – 2028 · en curso',a:2026,b:NOW,now:1,cls:'gedu',ar:['form'],li:['Tecnicatura universitaria en curso (2026 – 2028).']},
+ {r:'cur',dot:1,t:'Cursos 2021',o:'Formación continua',w:'2021',a:2021.5,ar:['form','cx','proc'],li:['Customer Experience · Coderhouse','Programa de emprendedurismo · El Club de Trama, ITBA']},
+ {r:'cur',dot:1,t:'Cursos 2022',o:'Formación continua',w:'2022',a:2022.5,ar:['form'],li:['UX/UI · Coderhouse','UX/UI avanzado · Coderhouse']},
+ {r:'cur',dot:1,t:'Cursos 2023',o:'Formación continua',w:'2023',a:2023.5,ar:['form','proc','auto'],li:['Product Manager · Coderhouse','Emerging Tech · ITBA']},
+ {r:'cur',dot:1,t:'Cursos y becas 2025',o:'Formación continua',w:'2025',a:2025.5,ar:['form','mkt'],li:['Google Ads & Search','Beca IFRC Limitless · Academia de Liderazgo en Innovación (2025/2026)']},
+ {r:'cur',dot:1,t:'Cursos 2026',o:'Formación continua',w:'2026 · en curso',a:2026.5,ar:['form','auto','mkt'],li:['Carrera de IA, automatizaciones y Python con Claude · Data Studio (en curso)','Community Manager']}
 ];
-const AR=[['all','Todo'],['auto','Automatización e IA'],['proc','Procesos y proyectos'],['cx','Customer Experience'],['mkt','Marketing'],['data','Datos'],['ops','Operaciones'],['doc','Docencia']];
+J.forEach(j=>{if(j.link)j.link[1]=OHLURL});
+const AR=[['all','Todo'],['auto','Automatización e IA'],['proc','Procesos y proyectos'],['cx','Customer Experience'],['mkt','Marketing'],['data','Datos'],['ops','Operaciones'],['doc','Docencia'],['form','Formación']];
 const AN=Object.fromEntries(AR);
 const pc=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
 const G=document.getElementById('gantt'),D=document.getElementById('detail'),F=document.getElementById('filt');
-G.innerHTML='<div class="gaxis m">'+Array.from({length:8},(_,i)=>`<span>${Y0+i}</span>`).join('')+'</div>'+J.map((j,i)=>`<div class="grow"><div class="gl">${j.o}<small>${j.t}</small></div><div class="gtrack"><button class="gbar ${j.cls||''}${j.now?' now':''}" data-i="${i}" style="left:${pc(j.a)};width:calc(${pc(j.b)} - ${pc(j.a)});transition-delay:${i*80}ms" aria-label="${j.t}, ${j.o}">${j.t}</button></div></div>`).join('');
-const bars2=[...G.querySelectorAll('.gbar')];
+G.innerHTML='<div class="gaxis m">'+Array.from({length:8},(_,i)=>`<span>${Y0+i}</span>`).join('')+'</div>'+ROWS.map(r=>{const segs=J.map((j,i)=>[j,i]).filter(x=>x[0].r===r[0]);const lanes=segs.some(x=>x[0].ln===1);return `<div class="grow${lanes?' lanes':''}"><div class="gl">${r[1]}<small>${r[2]}</small></div><div class="gtrack">${segs.map(([j,i],k)=>j.dot?`<button class="gdot" data-i="${i}" style="left:${pc(j.a)};transition-delay:${k*90}ms" aria-label="${j.t}">${j.li.length}</button>`:`<button class="gbar ${j.cls||''}${j.now?' now':''}${j.ln===1?' l1':j.ln===0&&lanes?' l0':''}" data-i="${i}" style="left:${pc(j.a)};width:calc(${pc(j.b)} - ${pc(j.a)});transition-delay:${k*90}ms" aria-label="${j.t}, ${j.o}">${j.s||j.t}</button>`).join('')}${r[0]==='mae'?'<span class="garrow" style="left:'+pc(2021)+'">›</span><span class="garrow" style="left:'+pc(2022.25)+'">›</span>':''}</div></div>`}).join('');
+const bars2=[...G.querySelectorAll('.gbar,.gdot')];
 const showJ=i=>{const j=J[i];bars2.forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
- D.innerHTML=`<div><div class="m" style="color:var(--soft)">${j.o}</div><h3 style="margin-top:6px">${j.t}</h3><div class="wh m">${j.w}</div><div class="tg">${j.ar.map(a=>`<span>${AN[a]}</span>`).join('')}</div></div><ul>${j.li.map((l,k)=>`<li style="animation-delay:${k*90}ms">${l}</li>`).join('')}</ul>`;};
-G.addEventListener('click',e=>{const b=e.target.closest('.gbar');if(!b)return;showJ(+b.dataset.i);chord([440,554],.05)});
+ const grow=j.r==='mae'?`<div class="grw"><p>${MAE}</p><div class="gst">${J.filter(x=>x.r==='mae').map(x=>`<span class="${x===j?'on':''}">${x.s} <em>${Math.floor(x.a)}</em></span>`).join('<i>→</i>')}</div></div>`:'';
+ D.innerHTML=`<div><div class="m" style="color:var(--soft)">${j.o}</div><h3 style="margin-top:6px">${j.t}</h3><div class="wh m">${j.w}</div><div class="tg">${j.ar.map(a=>`<span>${AN[a]}</span>`).join('')}</div>${grow}</div><div><ul>${j.li.map((l,k)=>`<li style="animation-delay:${k*90}ms">${l}</li>`).join('')}</ul>${j.link?`<a class="btn line" href="${j.link[1]}" target="_blank" rel="noopener" style="margin-top:10px">${j.link[0]}</a>`:''}</div>`;};
+G.addEventListener('click',e=>{const b=e.target.closest('.gbar,.gdot');if(!b)return;showJ(+b.dataset.i);chord([440,554],.05)});
 F.innerHTML=AR.map((a,i)=>`<button type="button" data-a="${a[0]}" aria-pressed="${i===0}">${a[1]}</button>`).join('');
 F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;F.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  bars2.forEach(x=>x.classList.toggle('dim',a!=='all'&&!J[+x.dataset.i].ar.includes(a)));
@@ -959,28 +1068,28 @@ const b1=[P(-0.6,1.6),P(-1.6,2.6),P(-2.4,2.8)],d2=`M${b1[0]} Q${b1[1]} ${b1[2]}`
 const b2=[P(1.0,1.4),P(1.8,2.6),P(2.6,3.2)],d3=`M${b2[0]} Q${b2[1]} ${b2[2]}`;
 g+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path id="road" d="${d}" fill="none" stroke="#C9B6EE" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/><path d="${d2}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="${d3}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
 // arbustos (agua)
-const bush=(x,y,r=.35)=>{const [a,b]=P(x,y,0);return `<g><ellipse cx="${a}" cy="${b}" rx="${r*K*1.1}" ry="${r*K*.55}" fill="rgba(18,17,22,.12)"/><circle cx="${a}" cy="${b-r*K*.55}" r="${r*K*.75}" fill="#2EC4B6"/><circle cx="${a-r*K*.25}" cy="${b-r*K*.8}" r="${r*K*.28}" fill="#7FE0D6"/></g>`};
+const bush=(x,y,r=.35)=>{const [a,b]=P(x,y,0);const R=r*K;return `<g><ellipse cx="${a}" cy="${b}" rx="${R*1.1}" ry="${R*.5}" fill="rgba(18,17,22,.14)"/><rect x="${a-2}" y="${b-R*.9}" width="4" height="${R*.9}" rx="2" fill="#4A2378"/><circle cx="${a}" cy="${b-R*1.35}" r="${R*.62}" fill="#1F9C91"/><circle cx="${a}" cy="${b-R*1.85}" r="${R*.48}" fill="#2EC4B6"/><circle cx="${a-R*.18}" cy="${b-R*2.0}" r="${R*.16}" fill="#BDEFE9"/></g>`};
 // objetos en orden de profundidad (x+y)
 const objs=[];
 // escritorio + pantalla (automatización)
 objs.push([-6.4,()=>{let o=prism(-4.4,-2.7,2.7,1.7,16,HU);o+=prism(-4.25,-2.62,2.3,.16,32,TI,16);const n=[P(-3.85,-2.46,34),P(-3.1,-2.46,40),P(-2.35,-2.46,30)];o+=`<polyline points="${pt(n)}" fill="none" stroke="#2EC4B6" stroke-width="2"/>`+n.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${i==1?'#B89AF2':'#2EC4B6'}"><animate attributeName="r" values="3;5;3" dur="${1.6+i*.4}s" repeatCount="indefinite"/></circle>`).join('');o+=prism(-3.3,-1.5,.9,.5,4,HU,16);return o}]);
-objs.push([-5.2,()=>bush(-2.0,-4.2,.36)]);
+objs.push([-9.0,()=>bush(-4.6,-4.4,.42)]);
 objs.push([-4.0,()=>{let o=prism(-0.65,-3.85,.55,.55,10,TI)+prism(-0.5,-3.7,.25,.25,22,['#C9C6D1','#9C98A6','#6B6873'],10);const [a,b]=P(-0.38,-3.58,48);o+=`<g><circle cx="${a}" cy="${b}" r="34" fill="url(#bulbg)"><animate attributeName="opacity" values=".55;1;.55" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="${a}" cy="${b}" r="16" fill="url(#bulb)" stroke="#fff" stroke-width="2"/><path d="M${a-5} ${b+2} q5 -8 10 0" fill="none" stroke="#6B36A8" stroke-width="2" stroke-linecap="round"/><g stroke="#2EC4B6" stroke-width="2.2" stroke-linecap="round"><path d="M${a} ${b-24}v-7M${a+20} ${b-14}l6 -4M${a-20} ${b-14}l-6 -4"><animate attributeName="opacity" values="0;1;0" dur="2.6s" repeatCount="indefinite"/></path></g></g>`;return o}]);
 // torres de datos
 objs.push([-3.3,()=>prism(1.0,-4.3,.85,.85,34,AZ)]);
 objs.push([-2.2,()=>prism(2.1,-4.3,.85,.85,56,AZ)]);
 objs.push([-1.1,()=>prism(3.2,-4.3,.85,.85,82,AZ)+`<polyline points="${pt([P(1.4,-3.9,44),P(2.5,-3.9,66),P(3.6,-3.9,92)])}" fill="none" stroke="#2EC4B6" stroke-width="2.5" stroke-linecap="round"/>`]);
-objs.push([-4.1,()=>bush(-4.4,0.3,.38)]);
+objs.push([-3.7,()=>bush(-4.5,0.8,.4)]);
 // Lalá
-objs.push([0,()=>{let o=prism(-.9,-.9,1.8,1.8,12,VIO);const [a,b]=P(0,0,62);o+=ell(0,0,12,.75,'rgba(18,17,22,.18)');o+=`<g class="lorb"><circle cx="${a}" cy="${b}" r="58" fill="url(#glw)"/><ellipse cx="${a}" cy="${b}" rx="48" ry="14" fill="none" stroke="#B89AF2" stroke-width="1.6" stroke-dasharray="4 6" transform="rotate(-14 ${a} ${b})"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2s" repeatCount="indefinite"/></ellipse><circle cx="${a}" cy="${b}" r="27" fill="url(#orb)"/><circle cx="${a+15}" cy="${b-16}" r="4.5" fill="#2EC4B6"/><text x="${a}" y="${b+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Bricolage Grotesque,sans-serif">Lalá</text></g>`;return o}]);
+objs.push([0,()=>{let o=prism(-.9,-.9,1.8,1.8,12,VIO);const [a,b]=P(0,0,62);o+=ell(0,0,12,.75,'rgba(18,17,22,.18)');o+=`<g class="lorb"><circle cx="${a}" cy="${b}" r="58" fill="url(#glw)"/><ellipse cx="${a}" cy="${b}" rx="48" ry="14" fill="none" stroke="#B89AF2" stroke-width="1.6" stroke-dasharray="4 6" transform="rotate(-14 ${a} ${b})"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2s" repeatCount="indefinite"/></ellipse><circle cx="${a}" cy="${b}" r="27" fill="url(#orb)"/><text x="${a}" y="${b+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Bricolage Grotesque,sans-serif">Lalá</text></g>`;return o}]);
 // corazón CX
 objs.push([2.6,()=>{let o=prism(4.0,-1.45,.2,.2,42,TI);const [a,b]=P(4.1,-1.25,58);o+=`<path d="M${a} ${b+12} c-14 -9 -18 -16 -18 -22 a9 9 0 0 1 18 -4 a9 9 0 0 1 18 4 c0 6 -4 13 -18 22z" fill="#B89AF2" stroke="#fff" stroke-width="2.5"><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.06;1" dur="1.6s" repeatCount="indefinite"/></path>`;return o}]);
 // engranajes (procesos)
 objs.push([0.2,()=>{let o=cyl(-2.6,2.8,.95,10,['#EFE8FB','#9B7AD6']);const [a,b]=P(-2.6,2.8,10);o+=`<ellipse cx="${a}" cy="${b}" rx="${.95*K*1.2247}" ry="${.95*K*.7071}" fill="none" stroke="#6B36A8" stroke-width="7" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="24" dur="2.4s" repeatCount="indefinite"/></ellipse><ellipse cx="${a}" cy="${b}" rx="9" ry="5" fill="#6B36A8"/>`;o+=cyl(-1.5,2.1,.55,16,['#C5D7FF','#3D3BE8']);const [c,e]=P(-1.5,2.1,16);o+=`<ellipse cx="${c}" cy="${e}" rx="${.55*K*1.2247}" ry="${.55*K*.7071}" fill="none" stroke="#2B29B8" stroke-width="6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.6s" repeatCount="indefinite"/></ellipse>`;return o}]);
-objs.push([3.9,()=>bush(4.2,-0.3,.36)]);
+objs.push([4.6,()=>bush(4.4,0.2,.38)]);
 // pizarrón (docencia)
 objs.push([4.4,()=>{let o=prism(2.1,2.2,.16,.2,12,TI)+prism(4.6,2.2,.16,.2,12,TI);o+=prism(2.0,2.2,2.9,.2,40,['#3A3644','#1F3B37','#121116'],12);const l=(z,x1,x2)=>`<polyline points="${pt([P(x1,2.4,z),P(x2,2.4,z)])}" stroke="#F4F3F6" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>`;o+=l(44,2.3,3.6)+l(36,2.3,4.4)+l(28,2.3,3.9);const [a,b]=P(4.3,2.4,38);o+=`<text x="${a}" y="${b}" font-size="11" fill="#7FE0D6" font-family="JetBrains Mono,monospace" transform="rotate(30 ${a} ${b})">IA ✓</text>`;return o}]);
-objs.push([4.8,()=>bush(0.4,4.4,.4)+bush(4.5,3.6,.34)]);
+objs.push([5.0,()=>bush(0.6,4.4,.42)]);objs.push([8.4,()=>bush(4.5,3.9,.36)]);
 // cartel
 objs.push([1.0,()=>{let o=prism(-4.4,4.45,.18,.18,40,['#6B36A8','#4A2378','#3D1F66'])+prism(-0.5,4.45,.18,.18,40,['#6B36A8','#4A2378','#3D1F66']);const [a,b]=P(-4.55,4.64,46);const w=4.3*K;o+=`<g transform="translate(${a} ${b}) matrix(.866 .5 0 1 0 0)"><rect x="0" y="0" width="${w}" height="38" rx="5" fill="#121116" stroke="#6B36A8" stroke-width="2"/><text x="${w/2}" y="17" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff" font-family="Bricolage Grotesque,sans-serif" letter-spacing=".3">ORIANA FLEITAS</text><text x="${w/2}" y="31" text-anchor="middle" font-size="8.5" fill="#B89AF2" font-family="JetBrains Mono,monospace">procesos · datos · IA</text></g>`;return o}]);
 objs.sort((p,q)=>p[0]-q[0]);
@@ -996,12 +1105,38 @@ document.getElementById('dlabels').addEventListener('pointerover',e=>{const a=e.
 document.getElementById('dlabels').addEventListener('click',e=>{const a=e.target.closest('.ilab');if(a)chord([+a.dataset.f,+a.dataset.f*1.25],.05)});
 // mapa
 const tip=document.getElementById('mtip');
-document.querySelector('.map').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('.map [data-t]').forEach(x=>x.classList.toggle('on',x===b));tip.textContent=b.dataset.t;chord([587,740],.05)});
+
 // dock activo
 const secs=['top','casos','lalaverse','cv','contacto'].map(id=>document.getElementById(id)).filter(Boolean);
 const dl=[...document.querySelectorAll('.dock a')];
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{threshold:.35});secs.forEach(x=>so.observe(x))}
 document.querySelector('.dock').addEventListener('click',e=>{if(e.target.closest('a'))tone(740,.08,'sine',.04)});
+}
+
+
+/* ===== menú lateral, riel y recorrido ===== */
+{
+const menub=document.getElementById('menub'),drawer=document.getElementById('drawer'),dclose=document.getElementById('dclose');
+const openD=o=>{drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',String(!o));menub.setAttribute('aria-expanded',String(o));if(o){dclose.focus();tone(660,.1,'sine',.04)}};
+menub.addEventListener('click',()=>openD(true));dclose.addEventListener('click',()=>openD(false));
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('a'))openD(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openD(false)});
+const ids=['top','pienso','metodo','casos','lalaverse','demos','roi','cv','contacto'];
+const navs=[...document.querySelectorAll('.rail a[data-s],.dpanel a[data-s]')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});ids.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+document.querySelector('.rail').addEventListener('click',e=>{if(e.target.closest('a'))tone(700,.08,'sine',.04)});
+snd.addEventListener('click',()=>{snd.classList.add('done');snd.querySelector('.tx').textContent=on?'Sonido activado':'Sonido apagado'});
+// recorrido en el mapa
+const ST=[['p1','2019','Grupo Maersk · Trainee','Entré con una beca y roté por cinco áreas.'],['p4','2021','Coderhouse · Profesora','Empecé a dar clases de Marketing y CX.'],['p1','2021','Grupo Maersk · CX Assistant','Iniciativas que mejoraron el NPS en 25 puntos.'],['p1','2022','Grupo Maersk · Marketing Analyst','Campañas para cuatro países, desde São Paulo.'],['p2','2023','Cencosud · Supply Chain','Automaticé compras con planillas y SAP.'],['p3','2024','Novartis · Sales Operations','Facturación, liquidaciones y mejora de circuitos.'],['loc','2026','Oh Lalá · Fundadora','Mi agencia de procesos e IA para pymes.'],['loc','nov 2026','Consultora española · Consultora','Pauta, clientes y proyectos con IA.']];
+const tip=document.getElementById('mtip'),cnt=document.getElementById('mcount'),play=document.getElementById('mplay');
+let si=-1,timer=null;
+const go=i=>{si=(i+ST.length)%ST.length;const s=ST[si];document.querySelectorAll('.map [data-t]').forEach(x=>x.classList.toggle('on',x.classList.contains(s[0])));tip.innerHTML=`<b>${s[1]} · ${s[2]}</b><span>${s[3]}</span>`;cnt.textContent=(si+1)+' / '+ST.length;tone(523+si*45,.14,'sine',.045)};
+const stop=()=>{clearInterval(timer);timer=null;play.textContent='▶ Recorrer'};
+document.getElementById('mnext').addEventListener('click',()=>{stop();go(si+1)});
+document.getElementById('mprev').addEventListener('click',()=>{stop();go(si-1)});
+play.addEventListener('click',()=>{if(timer){stop();return}play.textContent='❚❚ Pausa';if(si>=ST.length-1)si=-1;go(si+1);timer=setInterval(()=>{if(si>=ST.length-1){stop();return}go(si+1)},2300)});
+cnt.textContent='0 / '+ST.length;
+document.querySelector('.map').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;stop();const k=['p1','p2','p3','p4','loc'].find(c=>b.classList.contains(c));const idx=ST.findIndex(x=>x[0]===k);if(idx>-1)go(idx)},true);
 }
 
 showJ(1);
