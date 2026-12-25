@@ -1,8 +1,8 @@
 # Oriana Lucía Fleitas
 
-> Especialista en Marketing y Customer Experience en Buenos Aires, Argentina. Más de 6 años de experiencia en Grupo Maersk, Cencosud y Novartis. Combina marketing digital, experiencia del cliente, datos y automatización de procesos con IA. Busca roles de Marketing, Customer Experience y automatización de procesos con IA (presencial, híbrido o remoto).
+> Especialista en mejora continua y gestión de proyectos aplicadas a Customer Experience, Marketing y Operaciones, en Buenos Aires, Argentina. Más de 6 años de experiencia en Grupo Maersk, Cencosud y Novartis. Ordena y mapea procesos, los automatiza con IA (n8n, Zapier, HubSpot) y mide el impacto con KPIs y tableros. Busca roles de mejora continua, gestión de proyectos, Customer Experience y Marketing (presencial, híbrido o remoto).
 
-Marketing and Customer Experience specialist based in Buenos Aires, Argentina, with 6+ years at Maersk Group, Cencosud and Novartis. Works across digital marketing, customer experience (NPS), data and AI-powered process automation. Open to Marketing, Customer Experience and AI process automation roles (on-site, hybrid or remote).
+Continuous improvement and project management specialist applied to Customer Experience, Marketing and Operations, based in Buenos Aires, Argentina, with 6+ years at Maersk Group, Cencosud and Novartis. Maps and organizes processes, automates them with AI (n8n, Zapier, HubSpot) and measures impact with KPIs and dashboards. Open to continuous improvement, project management, Customer Experience and Marketing roles (on-site, hybrid or remote).
 
 ## Experiencia
 - Consultora independiente de Marketing · Holdmin (consultora española) · nov 2026 – hoy · pauta, gestión de clientes y proyectos con IA
@@ -14,19 +14,25 @@ Marketing and Customer Experience specialist based in Buenos Aires, Argentina, w
 - Coordinadora voluntaria de Comunicaciones · Cruz Roja Argentina · 2025 – hoy
 
 ## Habilidades
-Marketing digital, Paid Media (Meta, Google Ads), Customer Experience, NPS, Customer Journey, HubSpot CRM, n8n, Zapier, asistentes y flujos de IA (Claude, ChatGPT), Looker Studio, Power BI, SQL, Excel avanzado, SAP, Scrum, Kanban, Kaizen, Design Thinking, OKR.
+Mejora continua y gestión de proyectos (Kaizen, Scrum, Kanban, Design Thinking, OKR, mapeo de procesos, KPIs y tableros). Marketing digital, Paid Media (Meta, Google Ads), Customer Experience, NPS, Customer Journey, HubSpot CRM, n8n, Zapier, asistentes y flujos de IA (Claude, ChatGPT), Looker Studio, Power BI, SQL, Excel avanzado, SAP, Scrum, Kanban, Kaizen, Design Thinking, OKR.
 
 ## Formación
 - Licenciatura en Administración de Empresas · UADE (en curso)
 - Tecnicatura en Comunicación, Política y Gestión · UNDAV (en curso)
 - Técnica superior en Marketing y Comunicación · Sistema Dual
 - Posgrado Customer & People Experience powered by Data Science · Universidad Austral
+- Beca de estudio · Universidad de Heidelberg, Alemania (2017): cursos universitarios y curso intensivo de alemán
 
 ## Idiomas
 Español nativo · Portugués bilingüe · Inglés intermedio · Alemán básico
 
+## Docencia en Coderhouse y menciones públicas
+[Recorrido docente en el portfolio](https://orufleitas-creator.github.io/Personal/#docencia). En el curso de Customer Experience, estudiantes identifican a Oriana como su tutora.
+- [Antonella Jaime](https://es.linkedin.com/posts/antonella-jaime-b09b0a198_feliz-de-haber-realizado-el-curso-de-cx-de-activity-6962383741235146754-LLqm) destaca su dedicación y apoyo como tutora durante el curso de CX.
+- [Mariana Mytiliños](https://ar.linkedin.com/in/marianamytilinos) agradece su acompañamiento y compromiso durante la cursada de Customer Experience.
+
 ## Enlaces
-- [Portfolio](https://orufleitas-creator.github.io/Personal/): casos, casos interactivos (mini CRM de NPS y cotizador de compra) y cómo trabaja con IA
+- [Portfolio](https://orufleitas-creator.github.io/Personal/): casos interactivos (mini CRM de NPS y cotizador de compra) y cómo trabaja con IA
 - [Portfolio in English](https://orufleitas-creator.github.io/Personal/?lang=en)
 - [Portfolio em português](https://orufleitas-creator.github.io/Personal/?lang=pt)
 - [LinkedIn](https://www.linkedin.com/in/oriana-fleitas/): CV, experiencia y recomendaciones
